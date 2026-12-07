@@ -22,6 +22,30 @@ class PaymentApiTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["status"], "ok")
 
+    @override_settings(ELEMENTPAY_FRONTEND_ORIGIN="http://127.0.0.1:4173")
+    def test_allowed_frontend_origin_can_preflight_api_key_request(self):
+        response = self.client.options(
+            "/api/v1/onramp/",
+            HTTP_ORIGIN="http://127.0.0.1:4173",
+            HTTP_ACCESS_CONTROL_REQUEST_METHOD="POST",
+            HTTP_ACCESS_CONTROL_REQUEST_HEADERS="content-type,x-api-key",
+        )
+        self.assertEqual(response.status_code, 204)
+        self.assertEqual(
+            response["Access-Control-Allow-Origin"],
+            "http://127.0.0.1:4173",
+        )
+        self.assertIn("X-API-Key", response["Access-Control-Allow-Headers"])
+        self.assertIn("Authorization", response["Access-Control-Allow-Headers"])
+
+    @override_settings(ELEMENTPAY_FRONTEND_ORIGIN="http://127.0.0.1:4173")
+    def test_unlisted_origin_does_not_receive_cors_permission(self):
+        response = self.client.get(
+            "/api/v1/health/",
+            HTTP_ORIGIN="https://untrusted.example",
+        )
+        self.assertNotIn("Access-Control-Allow-Origin", response)
+
     def test_onramp_requires_api_key(self):
         response = self.client.post(
             "/api/v1/onramp/",
