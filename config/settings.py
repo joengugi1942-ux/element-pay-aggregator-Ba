@@ -16,6 +16,7 @@ ALLOWED_HOSTS = [
 ]
 
 INSTALLED_APPS = [
+    "django.contrib.auth",
     "django.contrib.contenttypes",
     "payments",
 ]
@@ -23,6 +24,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.middleware.common.CommonMiddleware",
+    "payments.cors.FrontendCorsMiddleware",
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -40,8 +42,27 @@ DATABASES = {
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 USE_TZ = True
 TIME_ZONE = "Africa/Nairobi"
+AUTH_PASSWORD_VALIDATORS = [
+    {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
+    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
+    {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
+    {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
+]
+
+SMTP_SERVER = os.getenv("SMTP_SERVER", "mail.smtp2go.com")
+SMTP_PORT = int(os.getenv("SMTP_PORT", "2525"))
+SMTP_USERNAME = os.getenv("SMTP_USERNAME", "")
+SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "")
+SENDER_EMAIL = os.getenv("SENDER_EMAIL", "")
+SMTP_TIMEOUT = int(os.getenv("SMTP_TIMEOUT", "15"))
+SMTP_START_TLS = os.getenv("SMTP_START_TLS", "true").lower() == "true"
+AUTH_EMAIL_OTP_TTL_MINUTES = int(os.getenv("AUTH_EMAIL_OTP_TTL_MINUTES", "10"))
+AUTH_EMAIL_OTP_RESEND_SECONDS = int(os.getenv("AUTH_EMAIL_OTP_RESEND_SECONDS", "60"))
+AUTH_EMAIL_OTP_MAX_ATTEMPTS = int(os.getenv("AUTH_EMAIL_OTP_MAX_ATTEMPTS", "5"))
+AUTH_ACCESS_TOKEN_TTL_DAYS = int(os.getenv("AUTH_ACCESS_TOKEN_TTL_DAYS", "30"))
 
 ELEMENTPAY_API_KEY = os.getenv("ELEMENTPAY_API_KEY", "")
+ELEMENTPAY_FRONTEND_ORIGIN = os.getenv("ELEMENTPAY_FRONTEND_ORIGIN", "")
 MPESA_MODE = os.getenv("MPESA_MODE", "mock").lower()
 MPESA_BASE_URL = os.getenv(
     "MPESA_BASE_URL",
