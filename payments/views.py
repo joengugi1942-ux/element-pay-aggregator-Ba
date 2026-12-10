@@ -33,7 +33,7 @@ MAX_AMOUNT_KES = 250_000
 def _api_key_or_bearer_required(view):
     @wraps(view)
     def wrapped(request, *args, **kwargs):
-        configured_key = settings.ELEMENTPAY_API_KEY
+        configured_key = settings.VUKAPAY_API_KEY
         provided_key = request.headers.get("X-API-Key", "")
         if configured_key and hmac.compare_digest(provided_key, configured_key):
             request.auth_user = None
@@ -203,7 +203,7 @@ def _submit_order(order, service):
 def health(request):
     if request.method != "GET":
         return JsonResponse({"error": "Method not allowed."}, status=405)
-    return JsonResponse({"status": "ok", "service": "elementpay-django"})
+    return JsonResponse({"status": "ok", "service": "vukapay-django"})
 
 
 @csrf_exempt

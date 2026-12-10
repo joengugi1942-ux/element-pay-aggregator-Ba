@@ -14,7 +14,7 @@ from .services.smtp2go import SMTP2GOServiceAsync, SMTP2GOServiceError
     SMTP_PASSWORD="smtp-password",
     SMTP_START_TLS=True,
     SMTP_TIMEOUT=15,
-    SENDER_EMAIL="ElementPay <no-reply@example.test>",
+    SENDER_EMAIL="VukaPay <no-reply@example.test>",
 )
 class SMTP2GOServiceTests(SimpleTestCase):
     @patch("payments.services.smtp2go.aiosmtplib.SMTP")
