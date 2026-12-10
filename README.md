@@ -1,6 +1,6 @@
-# ElementPay Django backend MVP
+# VukaPay Django backend MVP
 
-This directory is an independent, backend-only Django API modeled on the existing ElementPay M-Pesa flows. It has no frontend or dashboard. It supports:
+This directory is an independent, backend-only Django API modeled on the existing VukaPay M-Pesa flows. It has no frontend or dashboard. It supports:
 
 - On-ramp: create an order and request an M-Pesa STK Push.
 - Off-ramp: create an order and request an M-Pesa B2C payout to a Kenyan mobile number.
@@ -13,14 +13,14 @@ The MVP tracks fiat payment orders; it does not connect to a blockchain, quote t
 ## Run locally
 
 ```bash
-cd django_elementpay
+cd django_vukapay
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Set a private `ELEMENTPAY_API_KEY` and a long random `DJANGO_SECRET_KEY` in `.env`. The default `MPESA_MODE=mock` creates clearly labeled mock provider responses and never attempts a real payment. Then run:
+Set a private `VUKAPAY_API_KEY` and a long random `DJANGO_SECRET_KEY` in `.env`. The default `MPESA_MODE=mock` creates clearly labeled mock provider responses and never attempts a real payment. Then run:
 
 ```bash
 python manage.py migrate
@@ -48,7 +48,7 @@ SMTP_USERNAME=your-smtp2go-smtp-username
 SMTP_PASSWORD=your-smtp2go-smtp-password
 SMTP_START_TLS=true
 SMTP_TIMEOUT=15
-SENDER_EMAIL=ElementPay <a-sender-address-verified-with-smtp2go@example.com>
+SENDER_EMAIL=VukaPay <a-sender-address-verified-with-smtp2go@example.com>
 ```
 
 Use SMTP credentials (not an SMTP2GO API key) and set `SENDER_EMAIL` to a sender/domain verified with SMTP2GO. Never commit SMTP credentials. Verification codes expire after 10 minutes, are limited to five attempts, and can be re-sent after 60 seconds by default. These limits can be adjusted with the `AUTH_EMAIL_OTP_*` settings.

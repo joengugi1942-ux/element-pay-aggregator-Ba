@@ -15,13 +15,13 @@ class FrontendCorsMiddleware:
 
     def _is_allowed(self, request):
         origin = request.headers.get("Origin", "").rstrip("/")
-        allowed_origin = settings.ELEMENTPAY_FRONTEND_ORIGIN.rstrip("/")
+        allowed_origin = settings.VUKAPAY_FRONTEND_ORIGIN.rstrip("/")
         return bool(origin and allowed_origin and origin == allowed_origin)
 
     def _add_headers(self, request, response):
         response.headers.setdefault("Vary", "Origin")
         if self._is_allowed(request):
-            response.headers["Access-Control-Allow-Origin"] = settings.ELEMENTPAY_FRONTEND_ORIGIN.rstrip("/")
+            response.headers["Access-Control-Allow-Origin"] = settings.VUKAPAY_FRONTEND_ORIGIN.rstrip("/")
             response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
             response.headers["Access-Control-Allow-Headers"] = (
                 "Content-Type, Authorization, X-API-Key"

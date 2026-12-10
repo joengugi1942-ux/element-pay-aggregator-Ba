@@ -7,7 +7,7 @@ from django.test import Client, TestCase, override_settings
 from .models import PaymentOrder
 
 
-@override_settings(ELEMENTPAY_API_KEY="test-api-key")
+@override_settings(VUKAPAY_API_KEY="test-api-key")
 @override_settings(MPESA_CALLBACK_TOKEN="callback-test-token")
 class PaymentApiTests(TestCase):
     def setUp(self):
@@ -22,7 +22,7 @@ class PaymentApiTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["status"], "ok")
 
-    @override_settings(ELEMENTPAY_FRONTEND_ORIGIN="http://127.0.0.1:4173")
+    @override_settings(VUKAPAY_FRONTEND_ORIGIN="http://127.0.0.1:4173")
     def test_allowed_frontend_origin_can_preflight_api_key_request(self):
         response = self.client.options(
             "/api/v1/onramp/",
@@ -38,7 +38,7 @@ class PaymentApiTests(TestCase):
         self.assertIn("X-API-Key", response["Access-Control-Allow-Headers"])
         self.assertIn("Authorization", response["Access-Control-Allow-Headers"])
 
-    @override_settings(ELEMENTPAY_FRONTEND_ORIGIN="http://127.0.0.1:4173")
+    @override_settings(VUKAPAY_FRONTEND_ORIGIN="http://127.0.0.1:4173")
     def test_unlisted_origin_does_not_receive_cors_permission(self):
         response = self.client.get(
             "/api/v1/health/",

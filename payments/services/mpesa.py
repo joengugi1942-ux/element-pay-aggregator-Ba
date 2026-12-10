@@ -120,7 +120,7 @@ def initiate_stk_push(order):
             "PhoneNumber": order.phone_number,
             "CallBackURL": _callback_url("stk/"),
             "AccountReference": order.reference,
-            "TransactionDesc": "ElementPay on-ramp",
+            "TransactionDesc": "VukaPay on-ramp",
         },
     )
 
@@ -175,7 +175,7 @@ def initiate_b2c_payment(order):
             "Amount": order.amount_kes,
             "PartyA": settings.MPESA_SHORTCODE,
             "PartyB": order.phone_number,
-            "Remarks": "ElementPay off-ramp",
+            "Remarks": "VukaPay off-ramp",
             "QueueTimeOutURL": _timeout_callback_url(),
             "ResultURL": _callback_url("b2c/result/"),
             "Occasion": order.reference[:100],

@@ -30,10 +30,10 @@ def schema(request):
     spec = {
         "openapi": "3.0.3",
         "info": {
-            "title": "ElementPay API",
+            "title": "VukaPay API",
             "version": "1.0.0",
             "description": (
-                "Django API for ElementPay accounts and M-Pesa payments. "
+                "Django API for VukaPay accounts and M-Pesa payments. "
                 "Use sandbox mode for payment testing."
             ),
         },
@@ -294,7 +294,7 @@ def swagger_ui(request):
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>ElementPay API docs</title>
+    <title>VukaPay API docs</title>
     <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css">
   </head>
   <body>

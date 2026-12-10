@@ -66,9 +66,9 @@ def issue_email_verification_code(user):
     try:
         send_email(
             to_email=user.email,
-            subject="Your ElementPay verification code",
+            subject="Your VukaPay verification code",
             text_body=(
-                f"Your ElementPay email verification code is {code}. "
+                f"Your VukaPay email verification code is {code}. "
                 f"It expires in {settings.AUTH_EMAIL_OTP_TTL_MINUTES} minutes."
             ),
         )
